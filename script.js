@@ -1,3 +1,4 @@
+System.out.println("Unos lirios para mi delirio")
 const canvas = document.getElementById("scene");
 const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
 
