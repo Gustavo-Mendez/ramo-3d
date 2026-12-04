@@ -5,7 +5,6 @@ const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
 if (!gl) {
   alert("Tu navegador no soporta WebGL.");
 }
-System.out.println("Unos lirios para mi delirio")
 
 // --- Utilidades matemáticas y aleatorias ---
 let seed = 202607;
