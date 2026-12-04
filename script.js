@@ -1,3 +1,29 @@
+// --- Mensaje superior ---
+const banner = document.createElement("div");
+banner.textContent = "unos lirios para mi delirio";
+Object.assign(banner.style, {
+  position: "fixed",
+  top: "24px",
+  left: "50%",
+  transform: "translateX(-50%)",
+  zIndex: "10",
+  padding: "10px 22px",
+  borderRadius: "999px",
+  background: "rgba(18, 10, 26, 0.55)",
+  border: "1px solid rgba(255, 160, 215, 0.35)",
+  backdropFilter: "blur(6px)",
+  color: "#ffe6f4",
+  fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+  fontSize: "clamp(1rem, 2.5vw, 1.45rem)",
+  fontWeight: "500",
+  letterSpacing: "0.04em",
+  textAlign: "center",
+  textShadow: "0 2px 12px rgba(255, 70, 160, 0.45)",
+  pointerEvents: "none",
+  userSelect: "none",
+  whiteSpace: "nowrap",
+});
+document.body.appendChild(banner);
 
 const canvas = document.getElementById("scene");
 const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
@@ -260,7 +286,6 @@ function addPetal(origin, basis, length, width, curl, wiltFactor, speckleDensity
       const midStreak = Math.exp(-Math.pow(v * 4.5, 2.0)) * Math.exp(-u * 1.6) * 0.42;
       const edgeRim = Math.pow(absV, 3.2) * 0.32;
 
-      // Ligera variación por flor (fucsia, carmesí o magenta violáceo)
       let r = 0.95 - 0.14 * u + edgeRim - Math.max(0, hueShift) * 0.12;
       let g = 0.06 + 0.12 * Math.sin(u * Math.PI) + edgeRim * 0.8;
       let b = 0.40 + 0.22 * (1.0 - u) + edgeRim * 0.9 + Math.max(0, hueShift) * 0.24;
@@ -442,7 +467,6 @@ function addBud(center, aimDir, scale = 0.55) {
 function buildScene() {
   const root = [0.0, -1.75, -0.35];
 
-  // 7 lirios distribuidos como un ramo con profundidad y volumen
   const bouquetFlowers = [
     { c: [-0.68, 0.58, 0.05], a: [-0.52, 0.32, 0.79], L: 0.88, hueShift: -0.15 },
     { c: [0.02, 0.88, 0.22],  a: [-0.04, 0.42, 0.90], L: 0.96, hueShift: 0.05 },
@@ -462,7 +486,6 @@ function buildScene() {
     { c: [0.88, -0.22, -0.10], a: [0.76, -0.15, 0.63], L: 0.56 },
   ];
 
-  // Tallos convergentes desde la base inferior
   for (const f of [...bouquetFlowers, wilt, ...buds]) {
     const ax = normalize3(f.a);
     const back = [
@@ -474,7 +497,6 @@ function buildScene() {
     addStem(f.c, back, 0.015, 12, 0.03);
   }
 
-  // Corona de hojas envolventes en el ramo
   const leaves = [
     { o: [-0.15, -0.75, -0.15], d: [-0.68, 0.45, 0.45], len: 1.05, w: 0.30, wilt: 0.2 },
     { o: [0.15, -0.75, -0.15],  d: [0.68, 0.45, 0.45],  len: 1.05, w: 0.30, wilt: 0.2 },
@@ -490,7 +512,6 @@ function buildScene() {
     addLeaf(lf.o, lf.d, lf.len, lf.w, lf.wilt);
   }
 
-  // Capullos y flores
   for (const b of buds) {
     addBud(b.c, b.a, b.L);
   }
@@ -501,7 +522,6 @@ function buildScene() {
     addLily(f.c, f.a, f.L, { wilt: false, hueShift: f.hueShift });
   }
 
-  // Hebras finas del fondo
   const bins = new Map();
   const bh = 0.035;
   surfSamples.forEach((p, idx) => {
